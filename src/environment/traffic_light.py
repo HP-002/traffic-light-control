@@ -7,10 +7,10 @@ import matplotlib.pyplot as plt
 import gymnasium as gym
 from gymnasium import spaces
 
-from car import Car
-from states import LightState, TrafficState, ExtraTimeState
-from actions import Actions
-from rendering import THEMES, draw_frame
+from environment.car import Car
+from environment.states import LightState, TrafficState, ExtraTimeState
+from environment.actions import Actions
+from environment.rendering import THEMES, draw_frame
 
 class TrafficLightEnv(gym.Env):
     metadata = {"render_modes": ["human", "rgb_array"], "render_fps": 4}
