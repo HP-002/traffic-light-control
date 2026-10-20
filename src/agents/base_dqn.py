@@ -1,4 +1,5 @@
 from abc import abstractmethod
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -191,6 +192,10 @@ class DeepNetworkAgent(EpsilonGreedyAgent):
         To resume training later, use `save_checkpoint` instead.
         """
         torch.save(self.q_network.state_dict(), filename)
+
+    def save_model(self, directory):
+        """Save the Q network to `directory/q_network.pt`, see `save_q_network`."""
+        self.save_q_network(Path(directory) / "q_network.pt")
 
     def save_checkpoint(self, filename):
         """Save everything needed to resume training to `filename`: both networks, the optimizer, the replay buffer,

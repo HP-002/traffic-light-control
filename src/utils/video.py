@@ -29,6 +29,31 @@ def frames_to_images(frames: list) -> list:
     return images
 
 
+def record_episode(agent, env) -> list:
+    """
+    Run one episode of `agent` on `env` with greedy actions and collect a frame per step
+
+    Args:
+        agent (EpsilonGreedyAgent): a trained agent
+        env (TrafficLightEnv): created with render_mode="rgb_array", separate from the agent's
+            training env so rendering does not slow down training
+
+    Returns:
+        list: np.array RGB frames, starting with the initial state
+    """
+    obs, _ = env.reset()
+    frames = [env.render()]
+    completed = False
+
+    while not completed:
+        action = agent.greedy_action(agent.process_state(obs))
+        obs, _, terminated, truncated, _ = env.step(action)
+        frames.append(env.render())
+        completed = terminated or truncated
+
+    return frames
+
+
 def save_gif(frames: list, path, fps=4, loop=0, hold_last=2):
     """
     Create and save a .gif file from a list of frames

@@ -63,6 +63,10 @@ class EpsilonGreedyAgent(ABC):
     def _learn(self, s, action, reward, next_s, terminated):
         """Learn from one transition between the processed states `s` and `next_s`."""
 
+    @abstractmethod
+    def save_model(self, directory):
+        """Save what the agent has learned (Q tables or network weights) into `directory`."""
+
     def _end_episode(self):
         """Called after every training episode, once the reward and epsilon have been logged."""
         self.update_epsilon()

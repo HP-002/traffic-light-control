@@ -1,4 +1,5 @@
 from abc import abstractmethod
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -70,10 +71,8 @@ class TabularAgent(EpsilonGreedyAgent):
         s = [int(x) for x in state]
         return np.ravel_multi_index(s, self.state_dimensions)
 
-    def print_q_table(self, filename=None):
-        """Print the Q-table as a labelled pandas dataframe and saves it to `filename` if provided.
-
-        For Double Q-Learning the two tables are averaged.
+    def get_q_table_dataframe(self):
+        """The Q-table as a labelled pandas dataframe. For Double Q-Learning the two tables are averaged.
 
         Returns:
             `pd.DataFrame`: the Q-table indexed by state, with actions as columns.
@@ -90,7 +89,15 @@ class TabularAgent(EpsilonGreedyAgent):
         ]
         actions = [Actions(a).name for a in range(self.n_actions)]
 
-        df = pd.DataFrame(Q, index=states, columns=actions)
+        return pd.DataFrame(Q, index=states, columns=actions)
+
+    def print_q_table(self, filename=None):
+        """Print the Q-table (see `get_q_table_dataframe`) and saves it to `filename` if provided.
+
+        Returns:
+            `pd.DataFrame`: the Q-table indexed by state, with actions as columns.
+        """
+        df = self.get_q_table_dataframe()
 
         print("Q Table:")
         print(df)
@@ -99,3 +106,7 @@ class TabularAgent(EpsilonGreedyAgent):
             df.to_csv(filename)
 
         return df
+
+    def save_model(self, directory):
+        """Save the Q-table (see `get_q_table_dataframe`) to `directory/q_table.csv` without printing it."""
+        self.get_q_table_dataframe().to_csv(Path(directory) / "q_table.csv")
