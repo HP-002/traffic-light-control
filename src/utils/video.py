@@ -42,6 +42,7 @@ def record_episode(agent, env) -> list:
         list: np.array RGB frames, starting with the initial state
     """
     obs, _ = env.reset()
+    agent.start_episode()
     frames = [env.render()]
     completed = False
 

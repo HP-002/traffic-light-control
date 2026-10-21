@@ -67,6 +67,11 @@ class EpsilonGreedyAgent(ABC):
     def save_model(self, directory):
         """Save what the agent has learned (Q tables or network weights) into `directory`."""
 
+    def start_episode(self):
+        """Called after every `env.reset()`, before the first observation is processed.
+        Agents that keep state within an episode (such as a timer) reset it here.
+        """
+
     def _end_episode(self):
         """Called after every training episode, once the reward and epsilon have been logged."""
         self.update_epsilon()
@@ -198,6 +203,7 @@ class EpsilonGreedyAgent(ABC):
         """
         for _ in range(n_episodes):
             obs, _ = self.env.reset()
+            self.start_episode()
             total_reward = 0.0
 
             s = self.process_state(obs)
@@ -233,6 +239,7 @@ class EpsilonGreedyAgent(ABC):
         metrics = self._empty_metrics()
         for _ in range(n_episodes):
             obs, _ = self.env.reset()
+            self.start_episode()
             total_reward = 0.0
 
             s = self.process_state(obs)

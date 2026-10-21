@@ -6,6 +6,7 @@ from agents.tab_q_learning import TabularQLAgent
 from agents.tab_double_q_learning import TabularDoubleQLAgent
 from agents.dqn import DeepQNAgent
 from agents.double_dqn import DoubleDQNAgent
+from agents.fixed_time import FixedTimeAgent
 
 # Maps `agent.name` in a config to the agent class. Register new agents here.
 AGENTS = {
@@ -13,6 +14,7 @@ AGENTS = {
     "double_q_learning": TabularDoubleQLAgent,
     "dqn": DeepQNAgent,
     "double_dqn": DoubleDQNAgent,
+    "fixed_time": FixedTimeAgent,
 }
 
 
